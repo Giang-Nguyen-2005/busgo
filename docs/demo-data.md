@@ -123,3 +123,19 @@ trips receive eligible deterministic crew assignments; existing assignments are 
 restored or overwritten. Maintenance records are created/start/completed through
 normal admin commands on a spare bus. Follow the preparation and backup paths in
 [v1.5-demo-script.md](v1.5-demo-script.md); no SQL reset is required.
+
+## Dữ liệu trình diễn bổ sung (DemoShowcaseSeeder)
+
+Chạy tự động sau DemoDataSeeder khi bật profile `dev,demo` (ví dụ `.\start-busgo.ps1`). Chỉ **thêm**
+dữ liệu, không xóa hay sửa dữ liệu có sẵn; khởi động lại không tạo trùng. Tắt bằng biến môi trường
+`BUSGO_DEMO_SHOWCASE=false`.
+
+- **12 xe mới** và lịch cố định cho chiều về và tuyến mới: Đà Lạt → TP.HCM, TP.HCM ⇄ Nha Trang,
+  TP.HCM ⇄ Buôn Ma Thuột, Đà Nẵng ⇄ Huế, thêm khung 11:00 và 16:00 cho TP.HCM → Đà Lạt.
+- **Chuyến của hôm nay** (các giờ còn lại, khởi hành sau thời điểm chạy ít nhất 45 phút) đến hôm nay+3.
+- **5 khách hàng demo**: `khachhang1@busgo-demo.example` … `khachhang5@busgo-demo.example`,
+  mật khẩu ban đầu `DemoKhach!2026` (chỉ dùng local).
+- **Booking mẫu** qua đúng nghiệp vụ thật (giữ ghế → đặt → thanh toán mô phỏng) cho các chuyến từ
+  giờ đến hết ngày kia: vé đặt online đã thanh toán, vé đặt qua điện thoại của An Phú và Minh Thành
+  (đã thu tiền mặt, chuyển khoản QR, hoặc trả khi lên xe chưa thu). Mỗi chuyến luôn chừa ghế trống
+  để demo đặt vé trực tiếp. Chuyến đã có booking bất kỳ sẽ không được đặt thêm.
